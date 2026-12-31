@@ -145,7 +145,7 @@ export default async function PatternPage({
 
         <section className="mt-12">
           <h2 className="text-2xl font-bold text-white">
-            Cas d'utilisation
+            Cas d utilisation
           </h2>
           <ul className="mt-5 space-y-3">
             {pattern.useCases.map((useCase, index) => (
