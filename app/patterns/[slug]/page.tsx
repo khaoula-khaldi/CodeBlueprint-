@@ -7,8 +7,13 @@ import { patterns } from "@/data/patterns";
 type PatternPageProps = {
   params: Promise<{ slug: string }>;
 };
+interface categoryType {
+   creational: string,
+  structural: string,
+  behavioral: string,
+}
 
-const categoryLabels = {
+const categoryLabels:categoryType = {
   creational: "Créationnel",
   structural: "Structurel",
   behavioral: "Comportemental",
@@ -21,6 +26,14 @@ function isCategory(category: string): category is Category {
     categoryLabels,
     category
   );
+}
+
+function getCategoryLabel(category: string): string {
+  if (isCategory(category)) {
+    return categoryLabels[category];
+  }
+
+  return category;
 }
 
 export function generateStaticParams() {
@@ -70,9 +83,7 @@ export default async function PatternPage({
 
         <header className="mt-10 border-b border-slate-700 pb-10">
           <span className="rounded-full bg-sky-500/10 px-4 py-2 text-sm font-medium text-sky-400">
-            {isCategory(pattern.category)
-              ? categoryLabels[pattern.category]
-              : pattern.category}
+            {getCategoryLabel(pattern.category)}
           </span>
 
           <h1 className="mt-6 text-4xl font-bold text-white md:text-5xl">
@@ -145,7 +156,7 @@ export default async function PatternPage({
 
         <section className="mt-12">
           <h2 className="text-2xl font-bold text-white">
-            Cas d utilisation
+            Cas d&apos;utilisation
           </h2>
           <ul className="mt-5 space-y-3">
             {pattern.useCases.map((useCase, index) => (
